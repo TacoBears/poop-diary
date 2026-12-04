@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a4b2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Poop Diary">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Poop Diary</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1><span class="logo">💩</span> Poop Diary</h1>
+    <div id="streak" class="streak"></div>
+  </header>
+
+  <main>
+    <!-- LOG VIEW -->
+    <section id="view-log" class="view active">
+      <form id="entry-form" autocomplete="off">
+        <input type="hidden" name="id">
+
+        <div class="card">
+          <label class="field">
+            <span>When</span>
+            <input type="datetime-local" name="when" required>
+          </label>
+
+          <div class="toggle-row">
+            <button type="button" class="kind-btn active" data-kind="poop">💩 Dropped a deuce</button>
+            <button type="button" class="kind-btn" data-kind="day">📓 Just a diary / weigh-in</button>
+          </div>
+        </div>
+
+        <div class="card poop-only">
+          <h2>The goods</h2>
+
+          <div class="field">
+            <span>Size</span>
+            <div class="chips" data-name="size">
+              <button type="button" data-value="pebbles">🫘 Pebbles</button>
+              <button type="button" data-value="small">🥜 Small</button>
+              <button type="button" data-value="medium">🍌 Medium</button>
+              <button type="button" data-value="large">🌭 Large</button>
+              <button type="button" data-value="log">🪵 Log</button>
+              <button type="button" data-value="monster">🦖 Monster</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Shape <small>(Bristol scale)</small></span>
+            <div class="chips bristol" data-name="bristol">
+              <button type="button" data-value="1" title="Separate hard lumps">1 · Rabbit pellets</button>
+              <button type="button" data-value="2" title="Lumpy sausage">2 · Lumpy sausage</button>
+              <button type="button" data-value="3" title="Cracked sausage">3 · Cracked sausage</button>
+              <button type="button" data-value="4" title="Smooth snake">4 · Smooth snake ✨</button>
+              <button type="button" data-value="5" title="Soft blobs">5 · Soft blobs</button>
+              <button type="button" data-value="6" title="Mushy">6 · Mushy</button>
+              <button type="button" data-value="7" title="Liquid">7 · Liquid 🌊</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Color</span>
+            <div class="swatches" data-name="color">
+              <button type="button" data-value="light brown" style="--c:#b07a45" title="Light brown"></button>
+              <button type="button" data-value="brown" style="--c:#7a4b2a" title="Brown"></button>
+              <button type="button" data-value="dark brown" style="--c:#4a2c17" title="Dark brown"></button>
+              <button type="button" data-value="black" style="--c:#1d1612" title="Black"></button>
+              <button type="button" data-value="green" style="--c:#5d6b2b" title="Green"></button>
+              <button type="button" data-value="yellow" style="--c:#c9a63a" title="Yellow"></button>
+              <button type="button" data-value="clay" style="--c:#cdbb9c" title="Pale / clay"></button>
+              <button type="button" data-value="red" style="--c:#8e2a22" title="Reddish"></button>
+            </div>
+            <small class="color-name"></small>
+          </div>
+
+          <div class="field">
+            <span>Smell <b class="rating-label" data-for="smell"></b></span>
+            <div class="rating" data-name="smell" data-icons="🌸,😐,😬,🤢,☢️" data-labels="Roses,Meh,Ripe,Clear the room,Biohazard"></div>
+          </div>
+
+          <div class="field">
+            <span>Effort to pass <b class="rating-label" data-for="effort"></b></span>
+            <div class="rating" data-name="effort" data-icons="🧈,🙂,😤,🥵,🏋️" data-labels="Slid right out,Easy,Some work,Hard labor,Gave birth" ></div>
+          </div>
+
+          <div class="field">
+            <span>Bowl fill <b class="rating-label" data-for="fill"></b></span>
+            <div class="rating" data-name="fill" data-icons="🤏,🥄,🥣,🌊,🌋" data-labels="Barely anything,Quarter of the water,Half the water,Filled the water area,Overflowing the water line"></div>
+          </div>
+
+          <div class="two-col">
+            <label class="field">
+              <span>Pieces</span>
+              <input type="number" name="pieces" inputmode="numeric" min="0" step="1" placeholder="e.g. 2">
+            </label>
+            <label class="field">
+              <span>Throne time <small>(min)</small></span>
+              <input type="number" name="minutes" inputmode="numeric" min="0" step="1" placeholder="e.g. 10">
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Where</span>
+            <div class="chips" data-name="place">
+              <button type="button" data-value="home">🏠 Home</button>
+              <button type="button" data-value="work">🏢 Work</button>
+              <button type="button" data-value="away">🎢 Out &amp; about</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Bonus details</span>
+            <div class="chips multi" data-name="extras">
+              <button type="button" data-value="gas">💨 Gas</button>
+              <button type="button" data-value="clean">✨ Clean wipe</button>
+              <button type="button" data-value="more">🚂 More in the chute</button>
+              <button type="button" data-value="tears">😭 Brought tears</button>
+              <button type="button" data-value="stress">😰 Stress poop</button>
+              <button type="button" data-value="volcano">🌋 Volcano butt</button>
+              <button type="button" data-value="booze">🍺 Booze poop</button>
+              <button type="button" data-value="double">✌️ Double poop day</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Weigh-in <small>(lbs)</small></h2>
+          <div class="weights">
+            <label class="field">
+              <span class="before-label">Before</span>
+              <input type="number" name="before" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 212.4">
+            </label>
+            <label class="field poop-only">
+              <span>After</span>
+              <input type="number" name="after" inputmode="decimal" step="0.1" min="0" placeholder="e.g. 211.6">
+            </label>
+          </div>
+          <label class="field poop-only no-scale">
+            <span>No before/after? Just the drop <small>(lbs)</small></span>
+            <input type="number" name="drop" inputmode="decimal" step="0.05" min="0" placeholder="e.g. 0.7">
+          </label>
+          <div id="delta-preview" class="delta poop-only"></div>
+        </div>
+
+        <div class="card">
+          <h2>Dear diary…</h2>
+          <textarea name="notes" rows="5" placeholder="How was your day? Anything notable about the drop?"></textarea>
+          <div class="two-col shot-row">
+            <label class="check"><input type="checkbox" name="shot"> 💉 Shot day</label>
+            <label class="field shot-dose">
+              <span>Dose <small>(mg)</small></span>
+              <input type="number" name="dose" inputmode="decimal" step="0.5" min="0" placeholder="e.g. 7.5">
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="save-btn">Flush it to the log 🚽</button>
+          <button type="button" class="ghost" id="cancel-edit" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="view">
+      <input type="search" id="search" placeholder="Search notes, colors, sizes…">
+      <div id="history-list"></div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="view">
+      <div id="stats"></div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-more" class="view">
+      <div class="card">
+        <h2>Back it up</h2>
+        <p>Your entries live only on this device. Export a backup now and then (AirDrop it, save it to Files, whatever).</p>
+        <div class="actions">
+          <button type="button" id="export-btn">⬇️ Export backup (JSON)</button>
+          <button type="button" id="export-csv-btn">⬇️ Export spreadsheet (CSV)</button>
+          <label class="button-like">⬆️ Restore backup<input type="file" id="import-file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Import from iPhone Notes</h2>
+        <p>Paste your old Notes log below and we'll try to turn it into entries. You'll get a preview before anything is saved.</p>
+        <textarea id="notes-import" rows="6" placeholder="Paste your Notes log here…"></textarea>
+        <div class="actions">
+          <button type="button" id="notes-preview-btn">Preview import</button>
+        </div>
+        <div id="notes-preview"></div>
+      </div>
+      <div class="card">
+        <h2>Install it</h2>
+        <p>On iPhone: open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>. It'll open full screen and work offline.</p>
+      </div>
+      <div class="card danger">
+        <h2>Danger zone</h2>
+        <button type="button" id="wipe-btn" class="danger-btn">Delete everything</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-view="log" class="active"><span>➕</span>Log</button>
+    <button data-view="history"><span>📜</span>History</button>
+    <button data-view="stats"><span>📊</span>Stats</button>
+    <button data-view="more"><span>⚙️</span>More</button>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="importer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

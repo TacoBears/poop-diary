@@ -1,0 +1,6 @@
+# Never commit personal log data or backups
+*.json
+!manifest.webmanifest
+poop-diary-*.csv
+private/
+.DS_Store
